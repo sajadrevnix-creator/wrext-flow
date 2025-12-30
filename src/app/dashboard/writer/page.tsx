@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, Suspense } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import { Button } from "@/components/ui/button"
@@ -53,7 +53,7 @@ import {
     ArrowRight
 } from "lucide-react"
 
-export default function WriterPage() {
+function WriterContent() {
     const searchParams = useSearchParams()
     const keyword = searchParams.get("keyword")
     const topic = searchParams.get("topic")
@@ -714,5 +714,13 @@ export default function WriterPage() {
                 </div>
             </div>
         </div>
+    )
+}
+
+export default function WriterPage() {
+    return (
+        <Suspense fallback={<div className="flex h-screen items-center justify-center"><div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div></div>}>
+            <WriterContent />
+        </Suspense>
     )
 }
